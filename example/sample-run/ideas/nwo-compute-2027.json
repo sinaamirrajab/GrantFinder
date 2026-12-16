@@ -1,0 +1,26 @@
+{
+  "call_id": "nwo-compute-2027",
+  "generated": "2026-12-16",
+  "ideas": [
+    {
+      "title": "GPU allocation for 3D cardiac diffusion models",
+      "pitch": "Training 3D diffusion models needs tens of thousands of GPU hours. Request an allocation sized to the next two papers and the fellowship pilot.",
+      "criteria_fit": [
+        {
+          "criterion": "Technical feasibility",
+          "how": "Benchmarked scaling from the previous allocation."
+        }
+      ],
+      "expertise_used": [
+        "generative models",
+        "physics-based MRI simulation"
+      ],
+      "partners": [],
+      "gaps": [],
+      "first_steps": [
+        "Export usage statistics",
+        "Write the 2-page request"
+      ]
+    }
+  ]
+}

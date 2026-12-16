@@ -1,0 +1,674 @@
+{
+  "generated": "2026-12-16",
+  "calls": [
+    {
+      "id": "hartstichting-dekker-junior-2027",
+      "funder_id": "hartstichting",
+      "funder": "Dutch Heart Foundation",
+      "region": "NL",
+      "programme": "Dekker fellowships",
+      "title": "Dekker Junior Postdoc fellowship 2027 (sample)",
+      "url": "https://www.hartstichting.nl/onderzoek",
+      "type": "fellowship",
+      "status": "upcoming",
+      "deadlines": [
+        {
+          "stage": "full-proposal",
+          "date": "2027-04-14",
+          "time": "unknown"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 300000,
+        "currency": "EUR",
+        "per": "project",
+        "note": "salary and bench fee"
+      },
+      "duration_months": {
+        "min": 24,
+        "max": 48
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": {
+          "min": 0,
+          "max": 5,
+          "extensions": "per childbirth or leave"
+        },
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "Dutch university or UMC",
+        "career_stage": "early postdoc",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Research proposal",
+        "CV and track record",
+        "Host letter"
+      ],
+      "assessment_criteria": [
+        "Quality of the candidate",
+        "Quality of the proposal",
+        "Relevance for cardiovascular patients"
+      ],
+      "themes": [
+        "cardiovascular disease"
+      ],
+      "cofunding": "none",
+      "summary": "Personal fellowship for early-career cardiovascular researchers to start an independent line at a Dutch institution. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines",
+        "budget.max",
+        "eligibility.years_since_phd"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "zonmw-off-road-2027",
+      "funder_id": "zonmw-open-competition",
+      "funder": "ZonMw",
+      "region": "NL",
+      "programme": "Off Road",
+      "title": "Off Road 2027: unconventional health research ideas (sample)",
+      "url": "https://www.zonmw.nl/nl/programma/off-road",
+      "type": "seed",
+      "status": "upcoming",
+      "deadlines": [
+        {
+          "stage": "single",
+          "date": "2027-02-24",
+          "time": "14:00 CET"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 100000,
+        "currency": "EUR",
+        "per": "project",
+        "note": ""
+      },
+      "duration_months": {
+        "min": 12,
+        "max": 18
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": {
+          "min": 0,
+          "max": 8,
+          "extensions": ""
+        },
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "Dutch research organisation",
+        "career_stage": "early career",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Short proposal (about 4 pages)"
+      ],
+      "assessment_criteria": [
+        "Originality and risk",
+        "Potential impact on health care"
+      ],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Small grant for bold, high-risk ideas in health research from early-career researchers. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines",
+        "budget.max"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "ec-horizon-hlth-2027-03-tool-08",
+      "funder_id": "ec-ftop",
+      "funder": "European Commission",
+      "region": "EU",
+      "programme": "Horizon Europe Cluster 1 Health",
+      "title": "Towards the next generation of frontier AI models for healthcare (HORIZON-HLTH-2027-03-TOOL-08)",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-hlth-2027-03-tool-08",
+      "type": "consortium",
+      "status": "upcoming",
+      "deadlines": [
+        {
+          "stage": "single",
+          "date": "2027-09-16",
+          "time": "17:00 CET"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EUR",
+        "per": "project",
+        "note": "see topic page"
+      },
+      "duration_months": {
+        "min": null,
+        "max": null
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": "unknown",
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "legal entities in EU member states and associated countries",
+        "career_stage": "any",
+        "consortium": {
+          "required": true,
+          "min_partners": 3,
+          "composition": "at least 3 independent entities from 3 different EU/associated countries"
+        },
+        "other": []
+      },
+      "requirements": [
+        "Part A administrative forms",
+        "Part B technical description"
+      ],
+      "assessment_criteria": [
+        "Excellence",
+        "Impact",
+        "Quality and efficiency of implementation"
+      ],
+      "themes": [
+        "foundation models for health",
+        "trustworthy AI",
+        "multimodal health data"
+      ],
+      "cofunding": "none",
+      "summary": "Research and Innovation Action for consortia building frontier AI models for healthcare. The deadline comes from the EU portal's search API; budget and conditions are left unknown in this sample.",
+      "source_quote": "",
+      "unverified_fields": [
+        "budget.max"
+      ],
+      "found_by": [
+        "eu"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "id": "erc-stg-2027",
+      "funder_id": "erc",
+      "funder": "European Research Council",
+      "region": "EU",
+      "programme": "ERC Starting Grant",
+      "title": "ERC Starting Grant 2027 (sample)",
+      "url": "https://erc.europa.eu/apply-grant/starting-grant",
+      "type": "fellowship",
+      "status": "upcoming",
+      "deadlines": [
+        {
+          "stage": "single",
+          "date": "2027-10-14",
+          "time": "17:00 CET"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1500000,
+        "currency": "EUR",
+        "per": "project",
+        "note": "plus possible additional funds"
+      },
+      "duration_months": {
+        "min": 60,
+        "max": 60
+      },
+      "success_rate": "about 13-15% in recent rounds",
+      "eligibility": {
+        "years_since_phd": {
+          "min": 2,
+          "max": 7,
+          "extensions": "for parental leave and other breaks"
+        },
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "institution in an EU member state or associated country",
+        "career_stage": "starting independence",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Extended synopsis (5 pages)",
+        "CV and track record",
+        "Full scientific proposal (15 pages)"
+      ],
+      "assessment_criteria": [
+        "Ground-breaking nature of the project",
+        "Intellectual capacity and creativity of the PI"
+      ],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Five-year grant for PIs building their first independent team on a ground-breaking project. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "msca-pf-2027",
+      "funder_id": "msca",
+      "funder": "European Commission",
+      "region": "EU",
+      "programme": "MSCA Postdoctoral Fellowships",
+      "title": "MSCA Postdoctoral Fellowships 2027 (sample)",
+      "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships",
+      "type": "fellowship",
+      "status": "upcoming",
+      "deadlines": [
+        {
+          "stage": "single",
+          "date": "2027-09-08",
+          "time": "17:00 CET"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EUR",
+        "per": "person",
+        "note": "unit costs per researcher-month"
+      },
+      "duration_months": {
+        "min": 12,
+        "max": 24
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": {
+          "min": 0,
+          "max": 8,
+          "extensions": "career breaks excluded"
+        },
+        "nationality": "any",
+        "mobility_rule": "not more than 12 months in the host country in the 36 months before the deadline",
+        "host": "EU or associated country",
+        "career_stage": "postdoc",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Part B (10 pages)"
+      ],
+      "assessment_criteria": [
+        "Excellence",
+        "Impact",
+        "Implementation"
+      ],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Mobility fellowship for postdocs who move to a new country. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "nwo-compute-2027",
+      "funder_id": "nwo-compute",
+      "funder": "NWO / SURF",
+      "region": "NL",
+      "programme": "Computing time",
+      "title": "Computing time on national computer facilities (sample)",
+      "url": "https://www.nwo.nl/en/calls/computing-time-on-national-computer-facilities",
+      "type": "infrastructure",
+      "status": "open",
+      "deadlines": [
+        {
+          "stage": "rolling",
+          "date": "unknown",
+          "time": "unknown"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EUR",
+        "per": "project",
+        "note": "awarded as GPU/CPU hours"
+      },
+      "duration_months": {
+        "min": null,
+        "max": 12
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": "unknown",
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "Dutch research organisation",
+        "career_stage": "any",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Short technical proposal"
+      ],
+      "assessment_criteria": [
+        "Scientific quality",
+        "Technical feasibility"
+      ],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Continuous call for compute time on the Dutch national supercomputer. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "nwo-veni-2027",
+      "funder_id": "nwo-talent",
+      "funder": "NWO",
+      "region": "NL",
+      "programme": "NWO Talent Programme",
+      "title": "Veni 2027 (sample)",
+      "url": "https://www.nwo.nl/en/researchprogrammes/nwo-talent-programme",
+      "type": "fellowship",
+      "status": "recurring",
+      "deadlines": [
+        {
+          "stage": "pre-proposal",
+          "date": "2027-09-01",
+          "time": "14:00 CET"
+        }
+      ],
+      "next_round_expected": "2027-06",
+      "budget": {
+        "min": null,
+        "max": 320000,
+        "currency": "EUR",
+        "per": "project",
+        "note": ""
+      },
+      "duration_months": {
+        "min": 36,
+        "max": 36
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": {
+          "min": 0,
+          "max": 3,
+          "extensions": "per childbirth and for care leave"
+        },
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "Dutch research organisation",
+        "career_stage": "recent PhD",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Pre-proposal",
+        "Full proposal"
+      ],
+      "assessment_criteria": [
+        "Quality of the candidate",
+        "Quality of the proposal",
+        "Knowledge utilisation"
+      ],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Personal grant for researchers up to three years after their PhD. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "nwo-vidi-2027",
+      "funder_id": "nwo-talent",
+      "funder": "NWO",
+      "region": "NL",
+      "programme": "NWO Talent Programme",
+      "title": "Vidi 2027 (sample)",
+      "url": "https://www.nwo.nl/en/researchprogrammes/nwo-talent-programme",
+      "type": "fellowship",
+      "status": "recurring",
+      "deadlines": [
+        {
+          "stage": "pre-proposal",
+          "date": "2027-03-17",
+          "time": "14:00 CET"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 850000,
+        "currency": "EUR",
+        "per": "project",
+        "note": ""
+      },
+      "duration_months": {
+        "min": 60,
+        "max": 60
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": {
+          "min": 0,
+          "max": 8,
+          "extensions": "per childbirth and for care leave"
+        },
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "Dutch research organisation",
+        "career_stage": "experienced postdoc",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Pre-proposal",
+        "Full proposal"
+      ],
+      "assessment_criteria": [
+        "Quality of the candidate",
+        "Quality of the proposal",
+        "Knowledge utilisation"
+      ],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Personal grant for experienced researchers to build their own group. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "de-drie-lichten-2027",
+      "funder_id": "de-drie-lichten",
+      "funder": "Stichting De Drie Lichten",
+      "region": "NL",
+      "programme": "Travel grants",
+      "title": "Travel grant for a research stay abroad (sample)",
+      "url": "https://www.dedrielichten.nl/",
+      "type": "travel",
+      "status": "open",
+      "deadlines": [
+        {
+          "stage": "single",
+          "date": "2027-03-01",
+          "time": "unknown"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 5000,
+        "currency": "EUR",
+        "per": "person",
+        "note": "contribution to travel and stay"
+      },
+      "duration_months": {
+        "min": null,
+        "max": null
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": "unknown",
+        "nationality": "Dutch",
+        "mobility_rule": "stay abroad",
+        "host": "any",
+        "career_stage": "early career",
+        "consortium": {
+          "required": false,
+          "min_partners": 0,
+          "composition": ""
+        },
+        "other": []
+      },
+      "requirements": [
+        "Motivation letter",
+        "Budget",
+        "Invitation letter from host"
+      ],
+      "assessment_criteria": [],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Small grants for Dutch researchers to spend time at a lab abroad. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines",
+        "budget.max",
+        "eligibility.nationality"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    },
+    {
+      "id": "cost-open-call-2027",
+      "funder_id": "cost",
+      "funder": "COST",
+      "region": "EU",
+      "programme": "COST Actions",
+      "title": "COST Open Call: new networking Actions (sample)",
+      "url": "https://www.cost.eu/funding/open-call/",
+      "type": "consortium",
+      "status": "recurring",
+      "deadlines": [
+        {
+          "stage": "single",
+          "date": "2027-10-29",
+          "time": "12:00 CET"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "currency": "EUR",
+        "per": "year",
+        "note": "networking costs only"
+      },
+      "duration_months": {
+        "min": 48,
+        "max": 48
+      },
+      "success_rate": "unknown",
+      "eligibility": {
+        "years_since_phd": "unknown",
+        "nationality": "any",
+        "mobility_rule": "none",
+        "host": "COST member countries",
+        "career_stage": "any",
+        "consortium": {
+          "required": true,
+          "min_partners": 7,
+          "composition": "at least 7 COST countries"
+        },
+        "other": []
+      },
+      "requirements": [
+        "Network proposal"
+      ],
+      "assessment_criteria": [
+        "Excellence",
+        "Impact",
+        "Implementation"
+      ],
+      "themes": [],
+      "cofunding": "none",
+      "summary": "Funds research networks (meetings, training schools, exchanges), not research itself. Sample record for the demo: dates, amounts and rules are illustrative, not verified.",
+      "source_quote": "",
+      "unverified_fields": [
+        "deadlines"
+      ],
+      "call_pdf": "unknown",
+      "last_verified": "2026-12-16",
+      "found_by": [
+        "sample"
+      ]
+    }
+  ],
+  "dropped": []
+}

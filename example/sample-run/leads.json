@@ -1,0 +1,10 @@
+{
+  "raw_leads": 64,
+  "unique_leads": 41,
+  "queued": 41,
+  "overflow": [],
+  "batches": [],
+  "scout_notes": {
+    "sample": "This is a sample run for the demo; no live scouting was done."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "call_id": "ec-horizon-hlth-2027-03-tool-08",
+  "generated": "2026-12-16",
+  "ideas": [
+    {
+      "title": "Synthetic stress tests for cardiac imaging foundation models",
+      "pitch": "Foundation models are evaluated on the data they were trained on. Contribute a work package that generates controlled synthetic cases to probe their failures across scanners, populations and pathologies.",
+      "criteria_fit": [
+        {
+          "criterion": "Excellence",
+          "how": "New evaluation method for frontier models."
+        },
+        {
+          "criterion": "Impact",
+          "how": "Open benchmark for regulators and developers."
+        }
+      ],
+      "expertise_used": [
+        "generative models",
+        "physics-based MRI simulation",
+        "uncertainty estimation"
+      ],
+      "partners": [
+        "a foundation-model developer",
+        "two clinical sites in other EU countries"
+      ],
+      "gaps": [
+        "No coordinator yet",
+        "No regulatory partner"
+      ],
+      "first_steps": [
+        "Mar 2027: contact collaborators",
+        "May 2027: join or form a consortium",
+        "Jul 2027: write the work package"
+      ]
+    }
+  ]
+}

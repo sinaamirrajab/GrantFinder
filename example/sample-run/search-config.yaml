@@ -1,0 +1,43 @@
+# GrantFinder search configuration
+# Every agent reads this file. Edit it before a run; the orchestrator copies it into the run folder
+# so each run records the settings it used.
+
+# Calls whose (next) deadline falls more than this many months from today are listed but not scored.
+horizon_months: 18
+
+# Country the applicant will be hosted in (drives eligibility of national schemes).
+host_country: NL
+
+# Regions to scout. NL = Dutch national funders, EU = EU programmes, INT = international funders open to NL hosts.
+regions: [NL, EU, INT]
+
+# Call types to keep. Remove any you do not want.
+types:
+  - fellowship      # personal career grants (Veni/Vidi, ERC, MSCA PF, foundation fellowships)
+  - project         # single-PI project grants (Open Competition, foundation project calls)
+  - consortium      # multi-partner calls (Horizon Europe, NWA, KIC, ERA-Net / partnerships)
+  - prize           # awards and prizes with prize money
+  - travel          # travel, exchange and visiting grants
+  - seed            # small seed / pilot / proof-of-concept funds
+  - infrastructure  # compute time, equipment, data access
+  - other
+
+# Keep recurring calls whose current round is closed but whose next round is expected within the horizon.
+include_recurring: true
+
+# Scores (0-100) from the matcher. Calls at or above min_score go into the shortlist;
+# tier thresholds are defined in scoring-rubric.md.
+min_score: 45
+
+# Safety valve on cost: the analyst verifies at most this many deduplicated calls (highest scout relevance first).
+max_calls_analysed: 80
+
+# Funders to skip entirely (use the id from funders.yaml).
+exclude_funders: []
+
+# Extra free-text focus for the scouts, e.g. "AI for cardiac imaging", "clinical translation".
+# Leave empty to let the profile drive the search.
+focus: ""
+
+# Language of the report.
+report_language: en

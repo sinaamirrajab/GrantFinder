@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__GF_TITLE__</title>
+<meta name="claude:search" content="An interactive grant-finder report: research funding calls matched to a researcher's CV, each with fit score, eligibility verdict, deadline, budget, requirements and proposal ideas. A timeline plots deadlines against fit; cards can be filtered, sorted, starred and exported as CSV or calendar. Like a personalised funding-opportunities dashboard or grant tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0e1a3a);--ink:light-dark(#0f1830,#e8ecf7);--mute:light-dark(#55607a,#a3aecb);
+ --line:light-dark(#d9deea,#1f2c52);--band:#0b1f4b;--bandink:#fff;--acc:#e0115f;--accsoft:light-dark(#fde4ee,#3a1027);
+ --b:light-dark(#2f5bd3,#7fa2ff);--bsoft:light-dark(#e3eafc,#16264f);--c:light-dark(#8a93a8,#6f7a96);--ok:light-dark(#137a4b,#5fd39b);--warn:light-dark(#9a5b00,#f2b45a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--b)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+header a{color:#fff}
+.kick{font-size:14px;opacity:.75;margin-bottom:10px}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700;max-width:22ch;line-height:1.05}
+.lede{font-size:17px;opacity:.85;max-width:62ch;margin:14px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:stretch}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.note{display:inline-block;background:#ff6fa3;color:#0b1f4b;font-weight:600;font-size:14px;padding:4px 10px;border-radius:6px;margin-bottom:14px}
+.fig{background:var(--band);padding:12px 14px}
+.fig b{display:block;font:700 30px/1.1 "Red Hat Display",sans-serif}
+.fig span{font-size:13px;opacity:.75}
+.fig.hot b{color:#ff6fa3}
+.who{background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;font-size:15px}
+.who h3{font-size:18px;margin-bottom:4px}
+.who p{margin:6px 0;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.12)}
+.chart{background:#fff;color:#0f1830;border-radius:12px;padding:14px 14px 8px;display:flex;flex-direction:column}
+:root[data-theme=dark] .chart{background:#0e1a3a;color:#e8ecf7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chart{background:#0e1a3a;color:#e8ecf7}}
+.chart h2{font-size:18px}
+.chart .sub{font-size:13px;color:var(--mute);margin:2px 0 6px}
+#tl{width:100%;height:300px;min-height:260px;display:block;flex:1 1 300px}
+#tl text{font:12px "Red Hat Text",sans-serif;fill:currentColor}
+#tl .grid{stroke:var(--line)}
+#tl circle{cursor:pointer;stroke:#fff;stroke-width:1.5}
+#tl circle:focus{outline:none;stroke:var(--ink);stroke-width:3}
+#tlcap{height:3.4em;overflow:hidden;font-size:14px;padding:6px 2px 2px;color:var(--mute)}
+#tlcap b{color:inherit}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.ctlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+input[type=search]{flex:1 1 220px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--b)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+@media(min-width:901px){.ctl{position:sticky}}@media(max-width:900px){.ctl{position:static}}
+main .wrap>h2{font-size:26px;margin:8px 0 14px}
+.list{display:grid;gap:12px}
+details.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+details.card[open]{border-color:var(--b)}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.score{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 20px "Red Hat Display",sans-serif;color:#fff}
+.tA{background:var(--acc)}.tB{background:var(--b)}.tC{background:var(--c)}.tlow,.tX{background:transparent;color:var(--mute);border:2px solid var(--line);font-size:15px}
+.ttl h3{font-size:18px}
+.meta{font-size:14px;color:var(--mute);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.side{text-align:right;font-size:14px;white-space:nowrap}
+.side b{display:block;font:700 18px "Red Hat Display",sans-serif}
+.soon{color:var(--acc)}
+@media(max-width:600px){summary{grid-template-columns:48px minmax(0,1fr)}.score{width:48px;height:48px;font-size:17px}.side{grid-column:2;text-align:left;white-space:normal}.side b{display:inline;margin-right:8px}}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px}
+.eligible{background:light-dark(#dff5e9,#0f3324);color:var(--ok)}.borderline{background:light-dark(#fff0d6,#3a2a0c);color:var(--warn)}.ineligible{background:light-dark(#fde2e0,#3a1412);color:var(--bad)}
+.star{background:none;border:0;min-height:44px;min-width:44px;font-size:22px;line-height:1;color:var(--c);padding:0}
+.star[aria-pressed=true]{color:var(--acc)}
+.body{padding:4px 16px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 28px}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}}
+.body h4{font:600 15px "Red Hat Display",sans-serif;margin:16px 0 6px}
+.body p,.body li{font-size:15px}
+.body ul{margin:0;padding-left:18px}
+.fit{background:var(--accsoft);border-radius:10px;padding:10px 14px;margin-top:14px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;font-size:14px}
+.ev div{padding:6px 0;border-top:1px solid var(--line)}
+.ev .h{font-weight:600;color:var(--mute);border:0;padding:0}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:13px}
+.bar span:nth-child(2){height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b)}
+.idea{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+.idea h5{font:700 16px "Red Hat Display",sans-serif;margin:0 0 4px}
+.idea p{margin:4px 0}
+.idea .k{font-size:13px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--b);color:#fff;text-decoration:none;font-weight:600}
+.links a.sec{background:var(--bsoft);color:var(--b)}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+.src q{font-style:italic}
+.unk{color:var(--warn)}
+.other{margin-top:28px}
+.other>summary{display:block;font:700 20px "Red Hat Display",sans-serif;padding:12px 0}
+.other>summary::after{content:" +";color:var(--mute)}.other[open]>summary::after{content:" −"}
+.rowx{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:15px}
+.rowx .why{color:var(--mute);font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--panel);border-radius:12px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer h2{font-size:20px;color:var(--ink);margin-bottom:8px}
+footer ul{padding-left:18px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{.ctl,.star,#toast,.links{display:none}details.card{break-inside:avoid}header{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="kick" id="kick">GrantFinder report</div>
+  <div class="note" id="note" hidden></div>
+  <h1 id="headline">Grant calls matched to your CV</h1>
+  <p class="lede" id="lede"></p>
+  <div class="hero">
+   <div>
+    <div class="figs" id="figs"></div>
+    <div class="who" id="who"></div>
+   </div>
+   <div class="chart">
+    <h2>Deadline against fit</h2>
+    <div class="sub">Each dot is a call you can apply to. Higher is a better fit; further right is a later deadline. Hollow dots are recurring calls with an expected next round.</div>
+    <svg id="tl" role="img" aria-label="Timeline of call deadlines plotted against fit score"></svg>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Tier A: apply</span><span><i style="background:var(--b)"></i>Tier B: serious look</span><span><i style="background:var(--c)"></i>Tier C: long shot</span></div>
+    <div id="tlcap">Hover or tap a dot to see the call; click to open it below.</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="ctl band" style="padding-block:12px">
+ <div class="wrap ctlrow">
+  <input type="search" id="q" placeholder="Search title, funder, theme, idea…" aria-label="Search calls">
+  <select id="fRegion" aria-label="Region"><option value="">All regions</option><option value="NL">Netherlands</option><option value="EU">EU</option><option value="INT">International</option></select>
+  <select id="fType" aria-label="Type"><option value="">All types</option></select>
+  <select id="fTier" aria-label="Tier"><option value="ABC">Tiers A–C</option><option value="A">Tier A only</option><option value="AB">Tiers A–B</option><option value="star">Starred</option></select>
+  <select id="fWin" aria-label="Deadline window"><option value="">Any deadline</option><option value="30">Next 30 days</option><option value="90">Next 3 months</option><option value="180">Next 6 months</option><option value="365">Next 12 months</option></select>
+  <select id="fBud" aria-label="Minimum budget"><option value="0">Any budget</option><option value="10000">≥ €10k</option><option value="100000">≥ €100k</option><option value="500000">≥ €500k</option><option value="1000000">≥ €1M</option></select>
+  <select id="sort" aria-label="Sort"><option value="score">Sort: best fit</option><option value="deadline">Sort: deadline</option><option value="budget">Sort: budget</option></select>
+  <button id="csv" type="button">Copy CSV</button>
+  <button id="ics" type="button">Copy calendar</button>
+  <span class="count" id="count"></span>
+ </div>
+</div>
+
+<main class="band">
+ <div class="wrap">
+  <h2>Shortlist</h2>
+  <div class="list" id="list"></div>
+  <details class="other" id="lowBox"><summary id="lowSum">Low fit</summary><div id="low"></div></details>
+  <details class="other" id="xBox"><summary id="xSum">Not eligible</summary><div id="xl"></div></details>
+ </div>
+</main>
+
+<footer class="band">
+ <div class="wrap" id="foot">
+  <h2>How to read this report</h2>
+  <ul>
+   <li>Every deadline, budget and eligibility rule was read from the funder's own page on the "verified" date shown on each card. Fields in <span class="unk">orange</span> could not be confirmed; check them on the call page before you rely on them.</li>
+   <li>Fit scores weigh theme (30), methods (20), career stage (15), track record (15), value for effort (10) and feasibility (10). They are a reading aid, not a prediction of success.</li>
+   <li>Proposal ideas are starting points generated from your CV and the call text. Discuss them with your grant office and co-applicants.</li>
+  </ul>
+  <div id="footx"></div>
+ </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="gf-data" type="application/json">__GRANTFINDER_DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('gf-data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const pd = s => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? new Date(+m[1], +m[2]-1, +(m[3]||1)) : null; };
+const days = d => Math.round((d - today) / 864e5);
+const fmtD = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+const money = (n, cur) => n == null ? null : (cur === 'EUR' || !cur ? '€' : cur + ' ') + (n >= 1e6 ? (n/1e6).toFixed(n % 1e6 ? 1 : 0) + 'M' : n >= 1e3 ? Math.round(n/1e3) + 'k' : n);
+const TYPES = {fellowship:'Fellowship', project:'Project grant', consortium:'Consortium', prize:'Prize', travel:'Travel / exchange', seed:'Seed fund', infrastructure:'Infrastructure', other:'Other'};
+const REG = {NL:'Netherlands', EU:'EU', INT:'International'};
+const SUBL = {theme:'Theme', methods:'Methods', stage:'Career stage', track_record:'Track record', value_for_effort:'Value / effort', feasibility:'Feasibility'};
+
+let stars = {}; try { stars = JSON.parse(localStorage.getItem('gf-stars') || '{}'); } catch (e) {}
+const saveStars = () => { try { localStorage.setItem('gf-stars', JSON.stringify(stars)); } catch (e) {} };
+
+const calls = (D.calls || []).map(c => {
+  const m = c.match || {};
+  const dls = (c.deadlines || []).map(x => ({...x, d: pd(x.date)})).filter(x => x.d);
+  const next = dls.filter(x => x.d >= today).sort((a, b) => a.d - b.d)[0] || null;
+  const expected = !next && c.status === 'recurring' ? pd(c.next_round_expected) : null;
+  const text = [c.title, c.funder, c.programme, c.summary, (c.themes||[]).join(' '), m.why_fit, (c.ideas||[]).map(i => i.title + ' ' + i.pitch).join(' ')].join(' ').toLowerCase();
+  return {...c, m, tier: m.tier || 'low', score: m.score ?? null, next, expected, text, unv: new Set(c.unverified_fields || [])};
+});
+
+/* ---------- header ---------- */
+const P = D.profile || {}, K = D.counts || {};
+const live = calls.filter(c => 'ABC'.includes(c.tier));
+const nA = calls.filter(c => c.tier === 'A').length;
+$('kick').textContent = 'GrantFinder report · run ' + (D.run || '') + ' · built ' + (D.generated || '');
+$('headline').textContent = live.length
+  ? `${live.length} call${live.length > 1 ? 's' : ''} fit your profile${nA ? `; ${nA} ${nA > 1 ? 'are' : 'is'} a strong match` : ''}`
+  : 'No call cleared the fit threshold this run';
+const soonest = live.filter(c => c.next).sort((a, b) => a.next.d - b.next.d)[0];
+$('lede').textContent = soonest
+  ? `Next deadline: ${soonest.title} (${soonest.funder}), ${fmtD(soonest.next.d)}, ${days(soonest.next.d)} days from today.`
+  : 'No fixed deadline among the shortlisted calls; check recurring calls for their next round.';
+if (D.note) { $('note').textContent = D.note; $('note').hidden = false; }
+const fig = (n, l, hot) => `<div class="fig${hot ? ' hot' : ''}"><b>${esc(n ?? '–')}</b><span>${esc(l)}</span></div>`;
+$('figs').innerHTML = fig(K.raw_leads, 'leads found') + fig(K.analysed, 'calls verified') + fig((K.eligible ?? 0) + (K.borderline ?? 0), 'eligible or borderline')
+  + fig(nA, 'tier A', true) + fig(calls.filter(c => c.tier === 'B').length, 'tier B') + fig(calls.filter(c => c.tier === 'C').length, 'tier C');
+const ysp = typeof P.years_since_phd === 'number' ? `${P.years_since_phd} years since PhD` : 'years since PhD unknown';
+$('who').innerHTML = `<h3>${esc(P.name)}</h3><p>${esc([P.current_position, P.current_institution].filter(Boolean).join(', '))} · ${esc(ysp)}</p>`
+  + (P.summary ? `<p>${esc(P.summary)}</p>` : '') + `<div class="chips">${(P.keywords || []).slice(0, 12).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>`;
+
+/* ---------- timeline ---------- */
+const svg = $('tl'); const NS = 'http://www.w3.org/2000/svg';
+const pts = live.map(c => ({c, d: c.next ? c.next.d : c.expected, hollow: !c.next})).filter(p => p.d && p.c.score != null);
+const horizon = new Date(today.getFullYear(), today.getMonth() + (D.horizon_months || 18), 1);
+function draw() {
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 300, L = 34, R = 12, T = 10, B = 26;
+  const maxD = new Date(Math.max(horizon, ...pts.map(p => p.d)));
+  const x = d => L + (W - L - R) * Math.max(0, (d - today)) / (maxD - today);
+  const y = s => T + (H - T - B) * (1 - (Math.max(40, s) - 40) / 60);
+  let g = '';
+  for (const s of [40, 60, 75, 100]) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(s)}" y2="${y(s)}"/><text x="${L - 6}" y="${y(s) + 4}" text-anchor="end">${s}</text>`;
+  const step = W < 500 ? 3 : 2;
+  for (let i = 0, d = new Date(today.getFullYear(), today.getMonth() + 1, 1); d <= maxD; i++, d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    if (i % step) continue;
+    g += `<line class="grid" x1="${x(d)}" x2="${x(d)}" y1="${T}" y2="${H - B}"/><text x="${x(d)}" y="${H - 8}" text-anchor="middle">${d.toLocaleDateString('en-GB', {month:'short'})} ${String(d.getFullYear()).slice(2)}</text>`;
+  }
+  pts.forEach((p, i) => {
+    const col = p.c.tier === 'A' ? 'var(--acc)' : p.c.tier === 'B' ? 'var(--b)' : 'var(--c)';
+    g += `<circle tabindex="0" data-i="${i}" cx="${x(p.d)}" cy="${y(p.c.score)}" r="${p.c.tier === 'A' ? 8 : 6.5}" fill="${p.hollow ? 'var(--panel)' : col}" style="${p.hollow ? `stroke:${col};stroke-width:2.5` : ''}"><title>${esc(p.c.title)}</title></circle>`;
+  });
+  if (!pts.length) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">No dated calls to plot</text>`;
+  svg.innerHTML = g;
+}
+const cap = i => { const p = pts[i]; if (!p) return; $('tlcap').innerHTML = `<b>${esc(p.c.title)}</b> · ${esc(p.c.funder)} · score ${p.c.score} · ${p.hollow ? 'next round expected ' : ''}${esc(fmtD(p.d))}`; };
+svg.addEventListener('pointerover', e => { const i = e.target.dataset?.i; if (i != null) cap(+i); });
+svg.addEventListener('focusin', e => { const i = e.target.dataset?.i; if (i != null) cap(+i); });
+const openCard = id => { const el = document.getElementById('call-' + id); if (!el) { $('fTier').value = 'ABC'; ['q','fRegion','fType','fWin'].forEach(k => $(k).value = ''); $('fBud').value = '0'; render(); }
+  const card = document.getElementById('call-' + id); if (card) { card.open = true; const bar = document.querySelector('.ctl'); const off = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 8 : 8; window.scrollTo({top: card.getBoundingClientRect().top + scrollY - off}); card.querySelector('summary').focus({preventScroll: true}); } };
+svg.addEventListener('click', e => { const i = e.target.dataset?.i; if (i != null) openCard(pts[+i].c.id); });
+svg.addEventListener('keydown', e => { const i = e.target.dataset?.i; if (i != null && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(pts[+i].c.id); } });
+let lastS = ''; const ro = new ResizeObserver(() => { const k = svg.clientWidth + 'x' + svg.clientHeight; if (k !== lastS) { lastS = k; draw(); } }); ro.observe(svg);
+
+/* ---------- cards ---------- */
+const types = [...new Set(calls.map(c => c.type))].filter(Boolean);
+$('fType').innerHTML += types.map(t => `<option value="${esc(t)}">${esc(TYPES[t] || t)}</option>`).join('');
+const U = (c, f, html) => c.unv.has(f) ? `<span class="unk" title="Not confirmed on the call page">${html}</span>` : html;
+const budgetTxt = c => { const b = c.budget || {}; const lo = money(b.min, b.currency), hi = money(b.max, b.currency);
+  return hi ? (lo && b.min !== b.max ? lo + '–' + hi : 'up to ' + hi) + (b.per && b.per !== 'project' ? ' per ' + b.per : '') : 'budget unknown'; };
+const dlTxt = c => c.next ? `${fmtD(c.next.d)}` : c.expected ? `next round ~${c.expected.toLocaleDateString('en-GB', {month:'short', year:'numeric'})}` : 'deadline unknown';
+const durTxt = c => { const d = c.duration_months || {}; return d.max ? (d.min && d.min !== d.max ? d.min + '–' : '') + d.max + ' months' : null; };
+const list = (a, cls) => a && a.length ? `<ul${cls ? ` class="${cls}"` : ''}>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+
+function card(c) {
+  const m = c.m, sc = c.score;
+  const d = c.next ? days(c.next.d) : null;
+  const el = c.eligibility || {};
+  const elig = [
+    el.years_since_phd && typeof el.years_since_phd === 'object' ? `Years since PhD: ${el.years_since_phd.min ?? 0}–${el.years_since_phd.max ?? '∞'}${el.years_since_phd.extensions ? ' (' + el.years_since_phd.extensions + ')' : ''}` : null,
+    el.nationality && el.nationality !== 'any' ? 'Nationality: ' + el.nationality : null,
+    el.mobility_rule && el.mobility_rule !== 'none' ? 'Mobility: ' + el.mobility_rule : null,
+    el.host ? 'Host: ' + el.host : null,
+    el.career_stage && el.career_stage !== 'unknown' ? 'Career stage: ' + el.career_stage : null,
+    el.consortium && el.consortium.required ? 'Consortium: ' + (el.consortium.composition || `min ${el.consortium.min_partners} partners`) : null,
+    ...(el.other || [])].filter(Boolean);
+  const allDl = (c.deadlines || []).map(x => `${x.stage}: ${x.date}${x.time && x.time !== 'unknown' ? ' ' + x.time : ''}`);
+  return `<details class="card" id="call-${esc(c.id)}">
+<summary>
+ <div class="score t${esc(c.tier)}" title="Fit score">${sc ?? '–'}</div>
+ <div class="ttl"><h3>${esc(c.title)}</h3>
+  <div class="meta"><span>${esc(c.funder)}</span><span>${esc(REG[c.region] || c.region || '')}</span><span>${esc(TYPES[c.type] || c.type)}</span><span class="pill ${esc(m.eligibility)}">${esc(m.eligibility || 'not assessed')}</span>${c.ideas && c.ideas.length ? `<span>${c.ideas.length} idea${c.ideas.length > 1 ? 's' : ''}</span>` : ''}</div></div>
+ <div class="side"><b class="${d != null && d <= 30 ? 'soon' : ''}">${d != null ? (d === 0 ? 'today' : d + ' days') : '—'}</b>${U(c, 'deadlines', esc(dlTxt(c)))}<br>${U(c, 'budget.max', esc(budgetTxt(c)))}</div>
+</summary>
+<div class="body">
+ <div>
+  <p>${esc(c.summary)}</p>
+  ${m.why_fit ? `<div class="fit"><h4 style="margin-top:4px">Why it fits you</h4><p style="margin:0">${esc(m.why_fit)}</p></div>` : ''}
+  ${m.evidence && m.evidence.length ? `<h4>Evidence</h4><div class="ev"><div class="h">From your profile</div><div class="h">From the call</div>${m.evidence.map(e => `<div>${esc(e.profile)}</div><div>${esc(e.call)}</div>`).join('')}</div>` : ''}
+  ${m.risks && m.risks.length ? `<h4>Risks and gaps</h4>${list(m.risks)}` : ''}
+  ${m.action ? `<h4>Next step</h4><p>${esc(m.action)}</p>` : ''}
+  ${c.ideas && c.ideas.length ? `<h4>Proposal ideas</h4>${c.ideas.map(i => `<div class="idea"><h5>${esc(i.title)}</h5><p>${esc(i.pitch)}</p>
+     ${i.criteria_fit && i.criteria_fit.length ? `<p class="k">Meets the criteria: ${i.criteria_fit.map(f => `<b>${esc(f.criterion)}</b>: ${esc(f.how)}`).join('; ')}</p>` : ''}
+     ${i.expertise_used && i.expertise_used.length ? `<p class="k">Builds on: ${esc(i.expertise_used.join(', '))}</p>` : ''}
+     ${i.partners && i.partners.length ? `<p class="k">Partners: ${esc(i.partners.join('; '))}</p>` : ''}
+     ${i.gaps && i.gaps.length ? `<p class="k">Gaps: ${esc(i.gaps.join('; '))}</p>` : ''}
+     ${i.first_steps && i.first_steps.length ? `<p class="k">First steps:</p>${list(i.first_steps)}` : ''}</div>`).join('')}` : ''}
+ </div>
+ <div>
+  ${m.subscores ? `<h4>Fit breakdown</h4><div class="bars">${Object.keys(SUBL).map(k => `<div class="bar"><span>${SUBL[k]}</span><span><i style="width:${(m.subscores[k] ?? 0) * 10}%"></i></span><span>${m.subscores[k] ?? '–'}/10</span></div>`).join('')}</div>` : ''}
+  <h4>Key facts</h4>
+  <ul>
+   <li>Deadlines: ${U(c, 'deadlines', esc(allDl.join('; ') || 'unknown'))}</li>
+   <li>Budget: ${U(c, 'budget.max', esc(budgetTxt(c)))}${c.budget && c.budget.note ? ' (' + esc(c.budget.note) + ')' : ''}</li>
+   ${durTxt(c) ? `<li>Duration: ${esc(durTxt(c))}</li>` : ''}
+   ${c.success_rate && c.success_rate !== 'unknown' ? `<li>Success rate: ${esc(c.success_rate)}</li>` : ''}
+   ${c.cofunding && c.cofunding !== 'none' && c.cofunding !== 'unknown' ? `<li>Co-funding: ${esc(c.cofunding)}</li>` : ''}
+   <li>Status: ${esc(c.status)}</li>
+  </ul>
+  ${elig.length ? `<h4>Eligibility</h4>${list(elig)}` : ''}
+  ${m.eligibility_notes && m.eligibility_notes.length ? `<h4>Your eligibility check</h4>${list(m.eligibility_notes)}` : ''}
+  ${c.requirements && c.requirements.length ? `<h4>What to submit</h4>${list(c.requirements)}` : ''}
+  ${c.assessment_criteria && c.assessment_criteria.length ? `<h4>Assessment criteria</h4>${list(c.assessment_criteria)}` : ''}
+  ${c.themes && c.themes.length ? `<h4>Themes</h4><p>${esc(c.themes.join(' · '))}</p>` : ''}
+  <div class="links"><a href="${esc(c.url)}" target="_blank" rel="noopener">Open call page</a>${c.call_pdf && /^https?:/.test(c.call_pdf) ? `<a class="sec" href="${esc(c.call_pdf)}" target="_blank" rel="noopener">Call text (PDF)</a>` : ''}
+   <button class="star" type="button" data-star="${esc(c.id)}" aria-pressed="${!!stars[c.id]}" aria-label="Star this call">★</button></div>
+  <div class="src">${c.source_quote ? `<q>${esc(c.source_quote)}</q><br>` : ''}Verified ${esc(c.last_verified)} · found by ${esc((c.found_by || []).join(', '))}${c.unv.size ? ` · <span class="unk">unconfirmed: ${esc([...c.unv].join(', '))}</span>` : ''}</div>
+ </div>
+</div>
+</details>`;
+}
+
+function filtered() {
+  const q = $('q').value.trim().toLowerCase(), r = $('fRegion').value, t = $('fType').value, tier = $('fTier').value,
+        win = +$('fWin').value, bud = +$('fBud').value, s = $('sort').value;
+  let a = calls.filter(c => tier === 'star' ? stars[c.id] : tier.includes(c.tier))
+    .filter(c => !q || q.split(/\s+/).every(w => c.text.includes(w)))
+    .filter(c => !r || c.region === r).filter(c => !t || c.type === t)
+    .filter(c => !win || (c.next && days(c.next.d) <= win))
+    .filter(c => !bud || ((c.budget && c.budget.max) || 0) >= bud);
+  const dk = c => c.next ? c.next.d : c.expected || new Date(9e15);
+  a.sort(s === 'deadline' ? (x, y) => dk(x) - dk(y) : s === 'budget' ? (x, y) => ((y.budget || {}).max || 0) - ((x.budget || {}).max || 0) : (x, y) => (y.score ?? -1) - (x.score ?? -1));
+  return a;
+}
+let shown = [];
+function render() {
+  shown = filtered();
+  $('list').innerHTML = shown.length ? shown.map(card).join('') : '<div class="empty">No calls match these filters.</div>';
+  $('count').textContent = `${shown.length} of ${live.length} shortlisted`;
+}
+const low = calls.filter(c => c.tier === 'low').sort((x, y) => (y.score ?? 0) - (x.score ?? 0));
+const xs = calls.filter(c => c.tier === 'X');
+$('lowSum').textContent = `Low fit (${low.length})`; $('xSum').textContent = `Not eligible (${xs.length})`;
+if (!low.length) $('lowBox').hidden = true; if (!xs.length) $('xBox').hidden = true;
+const rowx = (c, why) => `<div class="rowx"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a> · ${esc(c.funder)} · ${esc(dlTxt(c))}<div class="why">${esc(why)}</div></div>`;
+$('low').innerHTML = low.map(c => rowx(c, `Score ${c.score ?? '–'}. ${c.m.why_fit || ''}`)).join('');
+$('xl').innerHTML = xs.map(c => rowx(c, (c.m.eligibility_notes || []).join(' · '))).join('');
+
+const V = P.verify || [], G = D.gaps || [];
+$('footx').innerHTML = (V.length ? `<h2 style="margin-top:18px">Please check in your profile</h2>${list(V)}` : '') + (G.length ? `<h2 style="margin-top:18px">Search gaps this run</h2>${list(G)}` : '');
+
+['q','fRegion','fType','fTier','fWin','fBud','sort'].forEach(id => $(id).addEventListener('input', render));
+$('list').addEventListener('click', e => { const id = e.target.dataset?.star; if (!id) return; stars[id] = !stars[id]; if (!stars[id]) delete stars[id]; e.target.setAttribute('aria-pressed', !!stars[id]); saveStars(); });
+
+/* ---------- exports ---------- */
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 2200); };
+const framed = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+if (!framed) { $('csv').textContent = 'Download CSV'; $('ics').textContent = 'Download calendar'; }
+const copy = async (txt, what, file, mime) => {
+  if (!framed) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: mime})); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(`${file} saved (${shown.length} calls)`); return; }
+  try { await navigator.clipboard.writeText(txt); toast(`${what} copied for ${shown.length} calls`); } catch (e) { toast('Copy was blocked by the browser'); } };
+const cq = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+$('csv').addEventListener('click', () => copy([['Tier','Score','Title','Funder','Region','Type','Next deadline','Budget max','Currency','Eligibility','URL'].join(',')]
+  .concat(shown.map(c => [c.tier, c.score, c.title, c.funder, c.region, c.type, c.next ? c.deadlines.find(x => pd(x.date) - c.next.d === 0)?.date : '', (c.budget || {}).max, (c.budget || {}).currency, c.m.eligibility, c.url].map(cq).join(','))).join('\n'), 'CSV', 'grantfinder-shortlist.csv', 'text/csv'));
+const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+const icsT = s => String(s).replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+$('ics').addEventListener('click', () => {
+  const ev = shown.flatMap(c => (c.deadlines || []).map(x => ({c, x, d: pd(x.date)})).filter(o => o.d && o.d >= today).map(({c, x, d}) => {
+    const e = new Date(d); e.setDate(e.getDate() + 1);
+    return ['BEGIN:VEVENT', `UID:${c.id}-${x.stage}@grantfinder`, `DTSTAMP:${ymd(today)}T000000Z`, `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(e)}`,
+      `SUMMARY:${icsT(`Deadline (${x.stage}): ${c.title}`)}`, `DESCRIPTION:${icsT(`${c.funder}. Fit ${c.score ?? '–'} (tier ${c.tier}). ${c.url}`)}`, `URL:${c.url}`, 'END:VEVENT'].join('\r\n'); }));
+  copy(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GrantFinder//EN', ...ev, 'END:VCALENDAR'].join('\r\n'), 'Calendar (.ics text)', 'grantfinder-deadlines.ics', 'text/calendar');
+});
+
+render();
+const fromHash = () => { const h = location.hash.slice(1); if (h.startsWith('call-')) openCard(h.slice(5)); };
+fromHash(); addEventListener('hashchange', fromHash);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+# GrantFinder seed registry of funders.
+#
+# Each scout handles the funders whose `scout` field matches it:
+#   nwo         -> gf-scout-nwo
+#   foundations -> gf-scout-foundations
+#   eu          -> gf-scout-eu   (EU programmes + international funders open to NL hosts)
+# gf-scout-open ignores this list's URLs and searches the open web for what is missing.
+#
+# URLs change. A scout that gets a 404 or a page without calls must fall back to a web search for
+# "<name> subsidie / funding call <year>", and report the working URL in its notes so this file can be updated.
+# Add your own funders at the bottom; only `id`, `name`, `scout` and `urls` are required.
+
+funders:
+  # ------------------------------------------------------------------ NWO / ZonMw / national agencies
+  - id: nwo
+    name: NWO (Dutch Research Council) - all calls
+    country: NL
+    scout: nwo
+    types: [fellowship, project, consortium, infrastructure, travel, prize]
+    urls:
+      - https://www.nwo.nl/en/calls
+    notes: Master list of NWO calls; filter by "open" and "forthcoming".
+  - id: nwo-talent
+    name: NWO Talent Programme (Veni / Vidi / Vici)
+    country: NL
+    scout: nwo
+    types: [fellowship]
+    urls:
+      - https://www.nwo.nl/en/researchprogrammes/nwo-talent-programme
+    notes: Veni up to 3 yrs post-PhD, Vidi up to 8, Vici up to 15 (extensions for care leave etc.). Check the current year's call text.
+  - id: nwo-open-competition
+    name: NWO Open Competition (ENW, SGW, SSH, ENW-XS, M, XL)
+    country: NL
+    scout: nwo
+    types: [project, seed]
+    urls:
+      - https://www.nwo.nl/en/researchprogrammes/open-competition-enw
+      - https://www.nwo.nl/en/researchprogrammes/open-competition-ssh
+  - id: nwo-ttw
+    name: NWO Applied & Engineering Sciences (Open Technology Programme, Take-off, Demonstrator)
+    country: NL
+    scout: nwo
+    types: [project, consortium, seed]
+    urls:
+      - https://www.nwo.nl/en/researchprogrammes/open-technology-programme
+      - https://www.nwo.nl/en/researchprogrammes/take-off
+  - id: nwo-nwa
+    name: Dutch Research Agenda (NWA) - ORC and thematic calls
+    country: NL
+    scout: nwo
+    types: [consortium, project]
+    urls:
+      - https://www.nwo.nl/en/researchprogrammes/dutch-research-agenda-nwa
+  - id: nwo-kic
+    name: Knowledge and Innovation Covenant (KIC) calls
+    country: NL
+    scout: nwo
+    types: [consortium]
+    urls:
+      - https://www.nwo.nl/en/researchprogrammes/knowledge-and-innovation-covenant
+  - id: nwo-compute
+    name: NWO / SURF computing time on national facilities
+    country: NL
+    scout: nwo
+    types: [infrastructure]
+    urls:
+      - https://www.nwo.nl/en/calls/computing-time-on-national-computer-facilities
+  - id: zonmw
+    name: ZonMw - all funding opportunities
+    country: NL
+    scout: nwo
+    types: [project, consortium, fellowship, seed]
+    urls:
+      - https://www.zonmw.nl/en/funding-opportunities
+      - https://www.zonmw.nl/nl/subsidies
+  - id: zonmw-open-competition
+    name: ZonMw Open Competition / Off Road
+    country: NL
+    scout: nwo
+    types: [project, seed]
+    urls:
+      - https://www.zonmw.nl/en/programme/open-competition
+      - https://www.zonmw.nl/nl/programma/off-road
+  - id: knaw
+    name: KNAW (Royal Academy) prizes and funds
+    country: NL
+    scout: nwo
+    types: [prize, travel, seed]
+    urls:
+      - https://www.knaw.nl/en/prizes-and-funding
+  - id: escience
+    name: Netherlands eScience Center calls
+    country: NL
+    scout: nwo
+    types: [project, infrastructure]
+    urls:
+      - https://www.esciencecenter.nl/calls/
+  - id: health-holland
+    name: Health~Holland (TKI LSH) - PPP allowance and calls
+    country: NL
+    scout: nwo
+    types: [consortium, project]
+    urls:
+      - https://www.health-holland.com/funding
+    notes: Public-private partnership; requires a private partner contribution.
+  - id: ained
+    name: AiNed (National AI growth fund programme)
+    country: NL
+    scout: nwo
+    types: [fellowship, project, consortium]
+    urls:
+      - https://ained.nl/
+    notes: Includes AiNed Fellowship grants via NWO.
+
+  # ------------------------------------------------------------------ Dutch health & charity foundations
+  - id: hartstichting
+    name: Dutch Heart Foundation (Hartstichting)
+    country: NL
+    scout: foundations
+    types: [fellowship, project, consortium]
+    urls:
+      - https://www.hartstichting.nl/onderzoek
+      - https://professionals.hartstichting.nl/
+    notes: Includes Dekker fellowships and calls run with the Dutch CardioVascular Alliance.
+  - id: dcva
+    name: Dutch CardioVascular Alliance (DCVA)
+    country: NL
+    scout: foundations
+    types: [consortium, project, seed]
+    urls:
+      - https://dcvalliance.nl/
+  - id: hanarth
+    name: Hanarth Fonds
+    country: NL
+    scout: foundations
+    types: [project, seed]
+    urls:
+      - https://www.hanarthfonds.nl/
+    notes: Funds AI/data science applications in oncology; small to mid-size grants.
+  - id: kwf
+    name: KWF Dutch Cancer Society
+    country: NL
+    scout: foundations
+    types: [project, fellowship, consortium]
+    urls:
+      - https://www.kwf.nl/onderzoek
+  - id: reumanederland
+    name: ReumaNederland
+    country: NL
+    scout: foundations
+    types: [project, fellowship]
+    urls:
+      - https://reumanederland.nl/onderzoek/
+  - id: diabetesfonds
+    name: Diabetes Fonds
+    country: NL
+    scout: foundations
+    types: [project, fellowship]
+    urls:
+      - https://www.diabetesfonds.nl/onderzoek
+  - id: longfonds
+    name: Longfonds
+    country: NL
+    scout: foundations
+    types: [project]
+    urls:
+      - https://www.longfonds.nl/onderzoek
+  - id: alzheimer-nl
+    name: Alzheimer Nederland
+    country: NL
+    scout: foundations
+    types: [project, fellowship]
+    urls:
+      - https://www.alzheimer-nederland.nl/onderzoek
+  - id: hersenstichting
+    name: Hersenstichting (Dutch Brain Foundation)
+    country: NL
+    scout: foundations
+    types: [project]
+    urls:
+      - https://www.hersenstichting.nl/onderzoek/
+  - id: nierstichting
+    name: Nierstichting (Dutch Kidney Foundation)
+    country: NL
+    scout: foundations
+    types: [project, fellowship]
+    urls:
+      - https://nierstichting.nl/onderzoek/
+  - id: mlds
+    name: Maag Lever Darm Stichting (MLDS)
+    country: NL
+    scout: foundations
+    types: [project, fellowship]
+    urls:
+      - https://www.mlds.nl/onderzoek/
+  - id: epilepsiefonds
+    name: EpilepsieNL
+    country: NL
+    scout: foundations
+    types: [project]
+    urls:
+      - https://www.epilepsie.nl/onderzoek/
+  - id: spierfonds
+    name: Prinses Beatrix Spierfonds
+    country: NL
+    scout: foundations
+    types: [project]
+    urls:
+      - https://www.spierfonds.nl/onderzoek
+  - id: als-nl
+    name: Stichting ALS Nederland
+    country: NL
+    scout: foundations
+    types: [project]
+    urls:
+      - https://www.als.nl/onderzoek/
+  - id: de-drie-lichten
+    name: Stichting De Drie Lichten (travel grants abroad)
+    country: NL
+    scout: foundations
+    types: [travel]
+    urls:
+      - https://www.dedrielichten.nl/
+  - id: university-funds
+    name: Your university / UMC internal funds (e.g. talent fellowships, seed funds, alumni funds)
+    country: NL
+    scout: foundations
+    types: [fellowship, seed, travel, prize]
+    urls: []
+    notes: No fixed URL. Search "<current_institution from profile> internal funding / talent fellowship / seed grant".
+
+  # ------------------------------------------------------------------ EU programmes
+  - id: ec-ftop
+    name: EU Funding & Tenders Portal (Horizon Europe, Digital Europe, EU4Health, ...)
+    country: EU
+    scout: eu
+    types: [consortium, project, fellowship, prize]
+    urls:
+      - https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals
+    notes: >
+      The portal is a JavaScript app; WebFetch often gets an empty shell. Use the public search API instead:
+      POST https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=<keywords>
+      or fall back to web search "site:ec.europa.eu topic-details <keyword> <year>".
+  - id: erc
+    name: European Research Council (StG / CoG / AdG / PoC / Synergy)
+    country: EU
+    scout: eu
+    types: [fellowship, seed]
+    urls:
+      - https://erc.europa.eu/apply-grant
+    notes: StG 2-7 yrs post-PhD, CoG 7-12; check the current Work Programme for exact dates and extensions.
+  - id: msca
+    name: Marie Sklodowska-Curie Actions (PF, DN, SE, COFUND)
+    country: EU
+    scout: eu
+    types: [fellowship, consortium, travel]
+    urls:
+      - https://marie-sklodowska-curie-actions.ec.europa.eu/calls
+    notes: PF requires mobility (not >12 months in host country in the 36 months before the deadline).
+  - id: eic
+    name: European Innovation Council (Pathfinder, Transition, Accelerator)
+    country: EU
+    scout: eu
+    types: [consortium, project]
+    urls:
+      - https://eic.ec.europa.eu/eic-funding-opportunities_en
+  - id: ihi
+    name: Innovative Health Initiative (IHI JU)
+    country: EU
+    scout: eu
+    types: [consortium]
+    urls:
+      - https://www.ihi.europa.eu/apply-funding
+  - id: eit-health
+    name: EIT Health
+    country: EU
+    scout: eu
+    types: [project, consortium, seed]
+    urls:
+      - https://eithealth.eu/
+  - id: era4health
+    name: ERA4Health partnership calls
+    country: EU
+    scout: eu
+    types: [consortium]
+    urls:
+      - https://era4health.eu/
+  - id: eppermed
+    name: European Partnership for Personalised Medicine (EP PerMed)
+    country: EU
+    scout: eu
+    types: [consortium]
+    urls:
+      - https://www.eppermed.eu/funding-projects/calls/
+  - id: cost
+    name: COST Actions (open call, STSMs, conference grants)
+    country: EU
+    scout: eu
+    types: [consortium, travel]
+    urls:
+      - https://www.cost.eu/funding/open-call/
+  - id: eurohpc
+    name: EuroHPC JU access calls (compute time)
+    country: EU
+    scout: eu
+    types: [infrastructure]
+    urls:
+      - https://eurohpc-ju.europa.eu/access-our-supercomputers_en
+  - id: euraxess
+    name: EURAXESS funding search (aggregator)
+    country: EU
+    scout: eu
+    types: [fellowship, travel, project]
+    urls:
+      - https://euraxess.ec.europa.eu/funding/search
+
+  # ------------------------------------------------------------------ International funders open to NL hosts
+  - id: embo
+    name: EMBO (postdoctoral fellowships, scientific exchange grants, installation grants)
+    country: INT
+    scout: eu
+    types: [fellowship, travel]
+    urls:
+      - https://www.embo.org/funding/
+  - id: hfsp
+    name: Human Frontier Science Program (research grants, fellowships)
+    country: INT
+    scout: eu
+    types: [fellowship, consortium]
+    urls:
+      - https://www.hfsp.org/funding
+  - id: nvidia-academic
+    name: NVIDIA Academic Grant Program (compute / hardware)
+    country: INT
+    scout: eu
+    types: [infrastructure]
+    urls:
+      - https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/
+  - id: cziscience
+    name: Chan Zuckerberg Initiative science RFAs
+    country: INT
+    scout: eu
+    types: [project, consortium]
+    urls:
+      - https://chanzuckerberg.com/rfa/
+
+  # ------------------------------------------------------------------ Add your own below

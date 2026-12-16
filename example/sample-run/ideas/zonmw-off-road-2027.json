@@ -1,0 +1,29 @@
+{
+  "call_id": "zonmw-off-road-2027",
+  "generated": "2026-12-16",
+  "ideas": [
+    {
+      "title": "Can a synthetic cohort replace the first clinical validation study?",
+      "pitch": "Validation studies for imaging AI are slow and costly. Test whether a simulated cohort predicts how a model will fail in a real multi-vendor dataset; if it does, early validation becomes cheap.",
+      "criteria_fit": [
+        {
+          "criterion": "Originality and risk",
+          "how": "Challenges the assumption that only real patients can validate AI."
+        }
+      ],
+      "expertise_used": [
+        "physics-based MRI simulation",
+        "domain generalisation"
+      ],
+      "partners": [
+        "a hospital with multi-vendor CMR archives"
+      ],
+      "gaps": [],
+      "first_steps": [
+        "Dec 2026: pick one public multi-vendor dataset",
+        "Jan 2027: pilot result on one failure mode",
+        "Feb 2027: submit"
+      ]
+    }
+  ]
+}

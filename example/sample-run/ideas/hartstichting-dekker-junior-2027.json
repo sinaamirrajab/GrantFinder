@@ -1,0 +1,32 @@
+{
+  "call_id": "hartstichting-dekker-junior-2027",
+  "generated": "2026-12-16",
+  "ideas": [
+    {
+      "title": "Virtual heart-failure cohorts to validate cardiac AI before it reaches patients",
+      "pitch": "AI tools for heart-failure MRI are rarely tested on scanners and patients unlike their training data. Build a simulated cohort with known ground truth that exposes these failures before clinical use, and validate it against the host UMC's scans.",
+      "criteria_fit": [
+        {
+          "criterion": "Relevance for cardiovascular patients",
+          "how": "Safer AI read-outs of ejection fraction and scar in heart failure."
+        }
+      ],
+      "expertise_used": [
+        "physics-based MRI simulation",
+        "generative models",
+        "heart failure"
+      ],
+      "partners": [
+        "host UMC cardiology department"
+      ],
+      "gaps": [
+        "Needs a clinical co-promotor"
+      ],
+      "first_steps": [
+        "Jan 2027: agree the clinical endpoint with cardiology",
+        "Feb 2027: draft 1-page summary for the grant office",
+        "Mar 2027: full draft to mentor"
+      ]
+    }
+  ]
+}

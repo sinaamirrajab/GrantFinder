@@ -1,0 +1,32 @@
+{
+  "call_id": "erc-stg-2027",
+  "generated": "2026-12-16",
+  "ideas": [
+    {
+      "title": "VIRTUOSO: virtual populations as the test bench for medical AI",
+      "pitch": "Medical AI is validated on small, biased datasets. Build physics-grounded virtual populations that make validation systematic, and show in cardiology that they predict real-world failure.",
+      "criteria_fit": [
+        {
+          "criterion": "Ground-breaking nature",
+          "how": "Shifts validation from data collection to simulation."
+        }
+      ],
+      "expertise_used": [
+        "physics-based MRI simulation",
+        "generative models",
+        "virtual patient cohorts for AI validation"
+      ],
+      "partners": [
+        "computational cardiology lab"
+      ],
+      "gaps": [
+        "Needs a stronger independent publication record"
+      ],
+      "first_steps": [
+        "Apr 2027: go/no-go decision",
+        "Jun 2027: extended synopsis draft",
+        "Sep 2027: mock panel"
+      ]
+    }
+  ]
+}

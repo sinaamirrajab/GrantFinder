@@ -1,0 +1,300 @@
+{
+  "generated": "2026-12-16",
+  "today": "2026-12-16",
+  "counts": {
+    "raw_leads": 64,
+    "analysed": 10,
+    "eligible": 7,
+    "borderline": 2,
+    "ineligible": 1,
+    "shortlisted": 8
+  },
+  "items": [
+    {
+      "call_id": "hartstichting-dekker-junior-2027",
+      "eligibility": "eligible",
+      "eligibility_notes": [
+        "PhD 2023-05-12 -> 2027-04-14 = 3.9 yrs; limit 5 -> eligible"
+      ],
+      "subscores": {
+        "theme": 10,
+        "methods": 8,
+        "stage": 9,
+        "track_record": 7,
+        "value_for_effort": 8,
+        "feasibility": 8
+      },
+      "score": 86,
+      "tier": "A",
+      "why_fit": "Your synthetic cardiac MRI work sits squarely in cardiovascular research, which is all this fellowship funds, and the scheme targets exactly your career stage.",
+      "evidence": [
+        {
+          "profile": "application_domains: cardiology, cardiac MRI",
+          "call": "themes: cardiovascular disease"
+        },
+        {
+          "profile": "3.6 years since PhD",
+          "call": "early postdoc, max 5 years"
+        }
+      ],
+      "risks": [
+        "Patient relevance must be concrete: name a clinical endpoint, not only a model."
+      ],
+      "action": "Ask the host cardiology department for a support letter by 2027-03-01."
+    },
+    {
+      "call_id": "zonmw-off-road-2027",
+      "eligibility": "eligible",
+      "eligibility_notes": [
+        "PhD 2023-05-12 -> 2027-02-24 = 3.8 yrs; limit 8 -> eligible"
+      ],
+      "subscores": {
+        "theme": 8,
+        "methods": 9,
+        "stage": 9,
+        "track_record": 8,
+        "value_for_effort": 9,
+        "feasibility": 7
+      },
+      "score": 84,
+      "tier": "A",
+      "why_fit": "Off Road rewards risky ideas, and generating virtual patients to replace scarce labelled data is exactly that kind of bet. The short format suits a postdoc.",
+      "evidence": [
+        {
+          "profile": "methods: generative models, MRI simulation",
+          "call": "criterion: originality and risk"
+        },
+        {
+          "profile": "early-career postdoc",
+          "call": "aimed at early-career researchers"
+        }
+      ],
+      "risks": [
+        "Deadline in about 10 weeks"
+      ],
+      "action": "Write the 1-paragraph idea by 2027-01-15 and test it on a non-specialist."
+    },
+    {
+      "call_id": "ec-horizon-hlth-2027-03-tool-08",
+      "eligibility": "eligible",
+      "eligibility_notes": [
+        "Consortium required: recorded as a risk, not a gate"
+      ],
+      "subscores": {
+        "theme": 8,
+        "methods": 8,
+        "stage": 5,
+        "track_record": 5,
+        "value_for_effort": 6,
+        "feasibility": 5
+      },
+      "score": 66,
+      "tier": "B",
+      "why_fit": "Synthetic data and trustworthy evaluation are core needs for health foundation models, and your work could form a work package in a larger consortium.",
+      "evidence": [
+        {
+          "profile": "methods: generative models, uncertainty estimation",
+          "call": "themes: trustworthy AI"
+        },
+        {
+          "profile": "network: UK and Spanish imaging labs",
+          "call": "requires 3 countries"
+        }
+      ],
+      "risks": [
+        "You would join as a partner, not lead: a coordinator is needed.",
+        "Large proposal effort for a small share of the budget."
+      ],
+      "action": "Ask your two international collaborators by 2027-03 whether a consortium is forming."
+    },
+    {
+      "call_id": "erc-stg-2027",
+      "eligibility": "eligible",
+      "eligibility_notes": [
+        "PhD 2023-05-12 -> 2027-10-14 = 4.4 yrs; window 2-7 -> eligible"
+      ],
+      "subscores": {
+        "theme": 7,
+        "methods": 8,
+        "stage": 7,
+        "track_record": 5,
+        "value_for_effort": 7,
+        "feasibility": 6
+      },
+      "score": 68,
+      "tier": "B",
+      "why_fit": "The career window fits, and a long-term programme on virtual patient cohorts could be framed as ground-breaking. The track record would need to grow before submission.",
+      "evidence": [
+        {
+          "profile": "future_directions: virtual patient cohorts",
+          "call": "ground-breaking nature"
+        },
+        {
+          "profile": "4.4 years since PhD at deadline",
+          "call": "2-7 year window"
+        }
+      ],
+      "risks": [
+        "Six first/last-author papers is below a typical StG profile in this field.",
+        "Consider waiting a year; the window stays open until 2030."
+      ],
+      "action": "Decide by 2027-04 whether to submit in 2027 or 2028; book a mock interview with the grant office."
+    },
+    {
+      "call_id": "msca-pf-2027",
+      "eligibility": "borderline",
+      "eligibility_notes": [
+        "Mobility: living in NL since 2018, so a Dutch host is ruled out",
+        "Eligible only with a host outside NL, for example your UK or Spanish collaborators"
+      ],
+      "subscores": {
+        "theme": 7,
+        "methods": 8,
+        "stage": 9,
+        "track_record": 7,
+        "value_for_effort": 7,
+        "feasibility": 5
+      },
+      "score": 73,
+      "tier": "B",
+      "why_fit": "The scheme fits your stage well, but only if you move abroad: a fellowship with your Spanish computational cardiology collaborators would qualify.",
+      "evidence": [
+        {
+          "profile": "international collaborators in UK and Spain",
+          "call": "host in an EU or associated country"
+        },
+        {
+          "profile": "3.6 years since PhD",
+          "call": "max 8 years"
+        }
+      ],
+      "risks": [
+        "Requires moving abroad for up to 2 years."
+      ],
+      "action": "Decide whether a move abroad is possible before spending time on this."
+    },
+    {
+      "call_id": "nwo-compute-2027",
+      "eligibility": "eligible",
+      "eligibility_notes": [
+        "Open to researchers at Dutch institutions"
+      ],
+      "subscores": {
+        "theme": 6,
+        "methods": 9,
+        "stage": 8,
+        "track_record": 8,
+        "value_for_effort": 9,
+        "feasibility": 9
+      },
+      "score": 78,
+      "tier": "A",
+      "why_fit": "Generative models for 3D cardiac MRI need large GPU budgets, and you have held this grant before, so a renewal is low effort.",
+      "evidence": [
+        {
+          "profile": "prior grant: NWO computing time",
+          "call": "same scheme"
+        },
+        {
+          "profile": "methods: diffusion models",
+          "call": "GPU-heavy workloads"
+        }
+      ],
+      "risks": [],
+      "action": "Apply for renewal when the current allocation drops below 20%."
+    },
+    {
+      "call_id": "nwo-veni-2027",
+      "eligibility": "ineligible",
+      "eligibility_notes": [
+        "PhD 2023-05-12 -> 2027-09-01 = 4.3 yrs; limit 3 years and no leave reported -> ineligible (check care leave)"
+      ],
+      "subscores": null,
+      "score": null,
+      "tier": "X",
+      "why_fit": "",
+      "evidence": [],
+      "risks": [],
+      "action": ""
+    },
+    {
+      "call_id": "nwo-vidi-2027",
+      "eligibility": "eligible",
+      "eligibility_notes": [
+        "PhD 2023-05-12 -> 2027-03-17 = 3.8 yrs; limit 8 -> eligible"
+      ],
+      "subscores": {
+        "theme": 7,
+        "methods": 8,
+        "stage": 3,
+        "track_record": 3,
+        "value_for_effort": 6,
+        "feasibility": 4
+      },
+      "score": 56,
+      "tier": "C",
+      "why_fit": "Formally eligible, but Vidi panels expect an established independent line; 2029 or 2030 would be a more realistic target.",
+      "evidence": [
+        {
+          "profile": "3.8 years since PhD",
+          "call": "aimed at researchers several years past PhD with own line"
+        }
+      ],
+      "risks": [
+        "Track record well below typical Vidi awardees."
+      ],
+      "action": "Plan for a later round; no action this year."
+    },
+    {
+      "call_id": "de-drie-lichten-2027",
+      "eligibility": "borderline",
+      "eligibility_notes": [
+        "Nationality required: Dutch; your nationality is unknown in the profile"
+      ],
+      "subscores": {
+        "theme": 5,
+        "methods": 5,
+        "stage": 8,
+        "track_record": 7,
+        "value_for_effort": 8,
+        "feasibility": 8
+      },
+      "score": 64,
+      "tier": "B",
+      "why_fit": "A short visit to your Spanish collaborators would strengthen an MSCA or ERC plan, and this application takes little effort.",
+      "evidence": [
+        {
+          "profile": "collaborator: Spanish computational cardiology lab",
+          "call": "stay abroad"
+        }
+      ],
+      "risks": [
+        "Nationality rule unclear for you."
+      ],
+      "action": "Confirm the nationality rule, then request an invitation letter."
+    },
+    {
+      "call_id": "cost-open-call-2027",
+      "eligibility": "eligible",
+      "eligibility_notes": [
+        "Open to researchers in COST countries"
+      ],
+      "subscores": {
+        "theme": 4,
+        "methods": 3,
+        "stage": 5,
+        "track_record": 4,
+        "value_for_effort": 3,
+        "feasibility": 3
+      },
+      "score": 38,
+      "tier": "low",
+      "why_fit": "Networking only; useful later for building a synthetic-data community, but low value now.",
+      "evidence": [],
+      "risks": [
+        "Needs 7 countries"
+      ],
+      "action": ""
+    }
+  ]
+}

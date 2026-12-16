@@ -1,0 +1,21 @@
+# Your CV and every run output stay on your machine
+grantfinder/input/*
+!grantfinder/input/.gitkeep
+!grantfinder/input/README.md
+grantfinder/runs/*
+!grantfinder/runs/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json

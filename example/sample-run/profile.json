@@ -1,0 +1,153 @@
+{
+  "name": "Dr. Noor Verbeek (fictional)",
+  "generated": "2026-12-16",
+  "source_files": [
+    "example/cv-fictional.md"
+  ],
+  "career": {
+    "phd_date": "2023-05-12",
+    "phd_institution": "Example University of Technology",
+    "years_since_phd": 3.6,
+    "career_stage": "postdoc",
+    "current_position": "Postdoctoral researcher, AI in cardiac imaging",
+    "current_institution": "Example University Medical Center",
+    "current_country": "NL",
+    "contract_end": "2027-12-31",
+    "nationality": "unknown",
+    "residence_history": [
+      {
+        "country": "NL",
+        "from": "2018-09-01",
+        "to": "present"
+      }
+    ],
+    "career_breaks": []
+  },
+  "research": {
+    "summary": "Develops generative AI that simulates realistic cardiac MRI with known ground truth, and uses it to train and stress-test segmentation and diagnosis models. Aims at trustworthy, data-efficient AI for cardiology that works across scanners and hospitals.",
+    "disciplines": [
+      "medical imaging",
+      "machine learning",
+      "biomedical engineering"
+    ],
+    "methods": [
+      "generative models (diffusion, GANs)",
+      "physics-based MRI simulation",
+      "image segmentation",
+      "domain generalisation",
+      "uncertainty estimation"
+    ],
+    "application_domains": [
+      "cardiology",
+      "cardiac MRI",
+      "heart failure"
+    ],
+    "keywords_en": [
+      "cardiac MRI",
+      "synthetic data",
+      "generative AI",
+      "deep learning",
+      "medical image segmentation",
+      "trustworthy AI",
+      "domain shift",
+      "virtual population",
+      "digital twin",
+      "heart failure",
+      "data-efficient learning",
+      "image simulation"
+    ],
+    "keywords_nl": [
+      "hart-MRI",
+      "kunstmatige intelligentie",
+      "synthetische data",
+      "beeldvorming",
+      "hart- en vaatziekten",
+      "hartfalen",
+      "digitale tweeling",
+      "zorginnovatie"
+    ],
+    "future_directions": [
+      "virtual patient cohorts for AI validation",
+      "AI for under-represented scanner vendors",
+      "linking imaging to cardiac digital twins"
+    ]
+  },
+  "track_record": {
+    "publications_total": 14,
+    "first_or_last_author": 6,
+    "top_publications": [
+      {
+        "title": "Sim2Real cardiac MRI synthesis for segmentation (sample)",
+        "venue": "Medical Image Analysis",
+        "year": 2023,
+        "role": "first"
+      },
+      {
+        "title": "Label-conditioned diffusion for multi-vendor CMR (sample)",
+        "venue": "MICCAI",
+        "year": 2025,
+        "role": "first"
+      }
+    ],
+    "grants": [
+      {
+        "funder": "NWO",
+        "title": "Computing time grant (sample)",
+        "year": 2025,
+        "role": "PI",
+        "amount_eur": 0
+      }
+    ],
+    "awards": [
+      {
+        "name": "Best paper runner-up, imaging workshop (sample)",
+        "year": 2024
+      }
+    ],
+    "supervision": [
+      {
+        "level": "MSc",
+        "count": 5
+      },
+      {
+        "level": "PhD",
+        "count": 1
+      }
+    ],
+    "teaching": [
+      "Guest lectures in medical image analysis"
+    ],
+    "service": [
+      "Reviewer for imaging journals and conferences"
+    ]
+  },
+  "network": {
+    "academic_collaborators": [
+      "a UK imaging group",
+      "a Spanish computational cardiology lab"
+    ],
+    "clinical_partners": [
+      "cardiology department of the host UMC"
+    ],
+    "industry_partners": [],
+    "international_mobility": [
+      {
+        "country": "UK",
+        "institution": "a UK university",
+        "from": "2022-02-01",
+        "to": "2022-05-01",
+        "type": "visit"
+      }
+    ]
+  },
+  "preferences": {
+    "wanted_types": [],
+    "skip_funders": [],
+    "planned_host": "Example University Medical Center"
+  },
+  "verify": [
+    "Nationality is not in the CV: needed for a few foundation schemes.",
+    "Is your PhD date 2023-05-12 the defence date? Veni and ERC eligibility are counted from it.",
+    "Any parental, sick or care leave since your PhD? It extends Veni/Vidi/ERC windows."
+  ]
+}
