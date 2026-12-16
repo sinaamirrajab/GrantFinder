@@ -123,7 +123,7 @@ example/                  fictional CV and a sample run
 
 ## 📄 License
 
-See [LICENSE](LICENSE).
+Copyright 2026 Sina Amirrajab. Licensed under the [Apache License, Version 2.0](LICENSE).
 
 ---
 
