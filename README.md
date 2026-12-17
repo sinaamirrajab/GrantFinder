@@ -2,6 +2,8 @@
 
 ![GrantFinder agents](docs/agents-diagram.svg)
 
+![GrantFinder demo: CV in, agents search, interactive report out](docs/GrantFinder.gif)
+
 **A team of AI agents that reads your CV, combs Dutch and European funders, and hands you a ranked, interactive report of the grants you can actually apply for.**
 
 GrantFinder is a [Claude Code](https://claude.com/claude-code) skills toolkit. You give it your CV. Agents then search the funders: NWO and ZonMw, Dutch health foundations such as the Dutch Heart Foundation, KWF and Hanarth Fonds, EU programmes (Horizon Europe, ERC, MSCA, EIC, IHI), and the open web for prizes, travel grants and niche funds. Every call they find is checked on its own page, tested against your eligibility, scored for fit, and given proposal ideas built from your expertise. The result is one self-contained HTML page.
@@ -66,8 +68,6 @@ The report is one HTML file with no dependencies. It opens offline and also work
 - 🙈 Collapsed sections list the low-fit and ineligible calls, with reasons, so nothing silently disappears.
 
 See [`example/sample-run/report.html`](example/sample-run/report.html) for a fictional researcher with illustrative data. Download it and open it in a browser.
-
-<!-- Demo recording: add docs/demo.gif here once recorded -->
 
 ## 🚀 Getting started
 
